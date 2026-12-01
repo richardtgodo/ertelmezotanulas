@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>értelmezőtanulás – Tanulásfejlesztés Budaörsön</title>
+<meta name="description" content="Egyéni tanulásfejlesztés, értelmező olvasás és felvételi felkészítés Budaörsön. Írjon vagy hívjon, gyorsan válaszolunk!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--kek:#2753B8;--mkek:#163A8C;--zold:#1F6B45;--hzold:#E6F4DF;--ink:#1B2A4A;--sarga:#FFE45C;--piros:#E04B3C}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Lexend',system-ui,sans-serif;color:var(--ink);background-color:#F3F8FD;background-image:linear-gradient(#D9E7F5 1px,transparent 1px),linear-gradient(90deg,#D9E7F5 1px,transparent 1px);background-size:26px 26px}
+a{color:var(--kek)}a:hover{color:var(--mkek)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--piros);outline-offset:3px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:800;margin:0}
+h2{font-size:46px;line-height:1.02;color:var(--kek)}
+.kez{font-family:'Caveat',cursive}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.gomb-hiv{display:inline-block;background:var(--zold);color:#fff!important;text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;padding:14px 28px;border-radius:16px;box-shadow:0 5px 0 #154A30}
+.gomb-sarga{background:#fff;color:var(--zold)!important;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.chip.kis{font-size:14px;padding:5px 12px;border-radius:10px;display:inline-block}
+button{font-family:'Lexend',sans-serif;cursor:pointer}
+.chip{text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;padding:8px 16px;border-radius:12px;border:0}
+/* gondolatbuborékok */
+.buborek{position:relative;background:#fff;border:2px solid #C9DBF0;border-radius:28px;padding:20px 22px;font-size:17px;line-height:1.5;box-shadow:0 6px 0 #DCE8F6}
+.buborek b{color:var(--kek);font-weight:600}
+.buborek::after,.buborek::before{content:"";position:absolute;background:#fff;border:2px solid #C9DBF0;border-radius:50%}
+.buborek::after{width:16px;height:16px;left:30px;bottom:-24px}.buborek::before{width:9px;height:9px;left:20px;bottom:-38px}
+/* demó */
+[data-jo="0"] .v-jo,[data-jo="1"] .v-rossz,[data-pelda="matek"] .p-nem,[data-pelda="nem"] .p-matek{display:none}
+.kor{border:3px solid #D9E7F5;padding:8px 16px;border-radius:999px}[data-jo="0"] .k-emlos{border-color:#C2392B}[data-jo="1"] .k-pingvin{border-color:#1F7A3C}
+.gomb{font-size:15px;font-weight:500;padding:10px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px}
+[data-jo="0"] .b-rossz{background:#FFE0D9}[data-jo="1"] .b-jo{background:#D9F5CC}[data-pelda="matek"] .b-matek,[data-pelda="nem"] .b-nem{background:#D9F5CC}
+mark{padding:0 4px;border-radius:4px}
+/* regiszter */
+.ful{text-align:left;border:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;line-height:1.1;padding:12px 18px;border-radius:0 16px 16px 0;margin-left:14px}
+.ful[aria-selected="true"]{margin-left:0;box-shadow:0 5px 0 rgba(27,42,74,.25)}
+/* út */
+.ut{position:relative;list-style:none;margin:0;padding:0}
+.ut li{position:relative;display:flex;gap:20px;align-items:flex-start;padding:0 0 34px 0}
+.ut li::before{content:"";position:absolute;left:27px;top:56px;bottom:0;border-left:3px dashed #9DBCE0}
+.ut li:last-child::before{display:none}
+.ut .szam{flex:0 0 56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px}
+.fulsor{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.fulsor button{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;border:0;padding:12px 20px;border-radius:16px 16px 0 0;background:var(--c);color:var(--t);opacity:.72}
+.fulsor button[aria-selected="true"]{opacity:1;transform:translateY(4px)}
+.vonalas{background:#fff;border-radius:0 24px 24px 24px;padding:30px 34px;min-height:220px;border-top:8px solid var(--aktiv,#4D8BF0);background-image:linear-gradient(#E3ECF6 1px,transparent 1px);background-size:100% 34px;background-position:0 24px}
+.vonalas ul{margin:0;padding:0;list-style:none}
+.vonalas li{font-size:18px;line-height:34px;padding-left:30px;position:relative}
+.vonalas li::before{content:"✓";position:absolute;left:0;font-family:'Caveat',cursive;font-size:28px;color:#1F7A3C}
+@media (max-width:760px){.vonalas{padding:22px 20px}.fulsor button{font-size:16px;padding:10px 14px}}
+.mobilhivas{display:none}
+@media (prefers-reduced-motion:no-preference){
+.setal{animation:setal 10s ease-in-out infinite alternate}@keyframes setal{from{transform:translateX(0)}to{transform:translateX(160px)}}
+.repul{animation:repul 4s ease-in-out infinite alternate}.repul2{animation:repul 5s ease-in-out infinite alternate-reverse}@keyframes repul{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+.goz{animation:goz 3s ease-in-out infinite}@keyframes goz{0%,100%{opacity:.25}50%{opacity:.9}}}
+@media (max-width:760px){
+h1{font-size:46px!important}h2{font-size:34px}
+.mobilhivas{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:10;background:var(--zold);color:#fff!important;text-align:center;text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;padding:14px;border-radius:16px;box-shadow:0 5px 0 #154A30}
+body{padding-bottom:84px}
+#regiszter{flex-direction:column-reverse}#fulek{flex:0 0 auto!important;flex-direction:row!important;flex-wrap:wrap}.ful{border-radius:16px 16px 0 0;margin-left:0}
+#lap{border-radius:10px!important;padding:26px!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="teknos" viewBox="0 0 80 60"><rect x="16" y="40" width="11" height="13" rx="5.5" fill="#7ED36B"/><rect x="48" y="40" width="11" height="13" rx="5.5" fill="#7ED36B"/><circle cx="68" cy="34" r="10" fill="#7ED36B"/><circle cx="71" cy="31" r="2.6" fill="#FFFFFF"/><circle cx="71.6" cy="31.2" r="1.3" fill="#1B2A4A"/><path d="M66 38 q3 2.5 6 0" stroke="#1B2A4A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M8 44 Q8 12 38 12 Q66 12 66 44 Z" style="fill:var(--pancel,#2753B8)"/><path d="M37 14 V43" style="stroke:var(--csik,#FFE45C)" stroke-width="3"/><path d="M16 32 Q25 25 33 29 M42 29 Q50 25 58 32" style="stroke:var(--csik,#FFE45C)" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol></svg>
+
+<!-- FEJLÉC -->
+<header style="background:var(--kek);color:#fff;border-bottom:6px solid #5DBB4C">
+<div class="wrap" style="max-width:1240px;padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff">
+<svg width="58" height="44" aria-hidden="true" style="--pancel:#FFE45C;--csik:#2753B8"><use href="#teknos"/></svg>
+<span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1">értelmezőtanulás<span style="color:#9BE37A">.hu</span></span>
+</a>
+<nav aria-label="Fő menü" style="display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:500">
+<a href="#szolgaltatasok" style="color:#fff;text-decoration:none">Szolgáltatások</a>
+<a href="#kiknek" style="color:#fff;text-decoration:none">Kiknek szól</a>
+<a href="#velemenyek" style="color:#fff;text-decoration:none">Visszajelzések</a>
+<a href="#indulas" style="color:#fff;text-decoration:none">Így indulunk</a>
+</nav>
+<a href="tel:+36302030709" style="background:var(--zold);color:#fff;border:2px solid #fff;text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;padding:8px 18px;border-radius:14px;box-shadow:0 4px 0 #154A30">Hívjon: 30 203 0709</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="wrap" style="max-width:1240px;padding-top:52px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 480px;min-width:0">
+<p class="kez" style="margin:0 0 6px;font-size:30px;color:var(--piros);transform:rotate(-2deg);transform-origin:left">Tanulásfejlesztés Budaörsön</p>
+<h1 style="font-size:70px;line-height:.98;color:var(--kek)">Megtanítom tanulni gyermekét.</h1>
+<svg width="360" height="18" viewBox="0 0 360 18" aria-hidden="true" style="display:block;margin-top:4px;max-width:100%"><path d="M4 12 C 60 2, 120 18, 180 9 S 300 4, 356 11" stroke="#9DBCE0" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+<p style="margin:18px 0 0;font-size:21px;line-height:1.55">Írjon vagy hívjon, gyorsan válaszolunk!<br>Feltárjuk a nehézségeket.</p>
+<div style="margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+<a class="gomb-hiv" href="tel:+36302030709">Hívjon most: +36 30 203 0709</a>
+<a href="mailto:hello@ertelmezotanulas.hu" style="font-size:16px">hello@ertelmezotanulas.hu</a>
+</div>
+<div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:8px" aria-label="Szolgáltatások gyorsan">
+<a class="chip" href="#szolgaltatasok" data-lap="0" style="background:#4D8BF0;color:#fff">A tanulási folyamat fejlesztése</a>
+<a class="chip" href="#szolgaltatasok" data-lap="1" style="background:#FFD43B;color:#3A2E00">Felvételi felkészítő magyarból (4.-6.-8. oszt.)</a>
+<a class="chip" href="#szolgaltatasok" data-lap="2" style="background:#5DBB4C;color:#10331A">Olvasás-értelmezés</a>
+<a class="chip" href="#szolgaltatasok" data-lap="3" style="background:#9B87E8;color:#fff">Érettségi felkészítés</a>
+<a class="chip" href="#szolgaltatasok" data-lap="4" style="background:#2DB3A6;color:#06302C">Szülői támogatás</a>
+</div>
+</div>
+<div style="flex:1 1 440px;min-width:0;display:flex;justify-content:center">
+<svg viewBox="0 0 520 460" style="width:100%;max-width:540px;height:auto" role="img" aria-label="Lámpafényes íróasztalnál egy gyerek olvas, mellette egy teknős és egy bögre kakaó, fölöttük könyvek repülnek">
+<defs><radialGradient id="feny" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+<circle cx="250" cy="250" r="230" fill="url(#feny)"/>
+<g class="repul"><path d="M70 92 Q92 70 112 88 Q132 70 154 92 Q132 84 112 98 Q92 84 70 92 Z" fill="#4D8BF0"/><path d="M112 88 V98" stroke="#fff" stroke-width="2"/></g>
+<g class="repul2"><path d="M330 52 Q348 36 364 50 Q380 36 398 52 Q380 46 364 58 Q348 46 330 52 Z" fill="#FF8A6E"/></g>
+<g class="repul"><path d="M400 140 Q414 128 426 138 Q438 128 452 140 Q438 135 426 144 Q414 135 400 140 Z" fill="#5DBB4C"/></g>
+<path d="M160 100 C 220 60, 260 120, 320 70" stroke="#9DBCE0" stroke-width="2.5" stroke-dasharray="6 8" fill="none"/>
+<path d="M418 330 L 418 200 L 360 160" stroke="#1B2A4A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 150 L 390 150 L 404 196 L 316 196 Z" fill="#5DBB4C"/><ellipse cx="360" cy="200" rx="40" ry="8" fill="#FFF3C4"/>
+<rect x="400" y="326" width="36" height="10" rx="5" fill="#1B2A4A"/>
+<path d="M150 214 Q150 160 196 160 Q242 160 242 214 L 242 230 L 150 230 Z" fill="#6B4A2E"/>
+<circle cx="196" cy="214" r="42" fill="#F2C9A0"/>
+<path d="M156 200 Q170 168 210 172 Q236 176 238 204 Q214 186 186 192 Q166 196 156 200 Z" fill="#6B4A2E"/>
+<circle cx="181" cy="218" r="4" fill="#1B2A4A"/><circle cx="211" cy="218" r="4" fill="#1B2A4A"/>
+<path d="M184 234 Q196 244 208 234" stroke="#1B2A4A" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="172" cy="232" r="6" fill="#FFB3A8" opacity=".7"/><circle cx="220" cy="232" r="6" fill="#FFB3A8" opacity=".7"/>
+<rect x="140" y="256" width="112" height="90" rx="44" fill="#2753B8"/>
+<path d="M130 318 Q166 292 198 306 Q230 292 266 318 L 266 336 L 130 336 Z" fill="#fff"/>
+<path d="M198 306 V336" stroke="#C9D7E8" stroke-width="2.5"/>
+<rect x="40" y="336" width="440" height="20" rx="10" fill="#B7794A"/>
+<rect x="70" y="354" width="14" height="96" rx="7" fill="#9A6438"/><rect x="436" y="354" width="14" height="96" rx="7" fill="#9A6438"/>
+<rect x="312" y="296" width="34" height="40" rx="8" fill="#4D8BF0"/><path d="M346 306 q14 0 14 12 q0 12 -14 12" stroke="#4D8BF0" stroke-width="6" fill="none"/>
+<path class="goz" d="M322 286 q-6 -10 0 -20 q6 -10 0 -20 M336 286 q-6 -10 0 -20 q6 -10 0 -20" stroke="#B9C9DC" stroke-width="3" fill="none" stroke-linecap="round"/>
+<use href="#teknos" x="58" y="286" width="68" height="51"/>
+</svg>
+</div>
+</section>
+
+<!-- TEKNŐS SÉTA -->
+<div aria-hidden="true" class="wrap" style="max-width:1240px;height:96px;position:relative">
+<div style="position:absolute;left:24px;right:24px;top:78px;border-top:3px dashed #9DBCE0"></div>
+<div class="setal" style="position:absolute;left:40px;top:0;display:flex;align-items:flex-end;gap:8px">
+<svg width="80" height="60" style="margin-top:22px"><use href="#teknos"/></svg>
+<p class="kez" style="margin:0 0 40px;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:6px 14px;font-size:24px;white-space:nowrap">Lassan, de biztosan!</p>
+</div>
+</div>
+
+<!-- SZÜLŐKÉNT: GONDOLATBUBORÉKOK (eredeti szöveg) -->
+<section class="wrap" style="padding-top:44px;padding-bottom:72px">
+<h2 style="max-width:16em">Szülőként hogyan szembesülünk a tanulási nehézségekkel?</h2>
+<p style="margin:14px 0 40px;font-size:18px;line-height:1.6;max-width:36em">Érdemes a jelekre figyelni, hogy idejében segíthessünk gyermekünkön. Ezek a gondolatok fogalmazódnak meg a legtöbb szülőben:</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:44px 22px">
+<p class="buborek" style="margin:0"><b>Folyamatosan romlanak az érdemjegyek</b> – először matematikából és történelemből.</p>
+<p class="buborek" style="margin:0"><b>Nem tud önállóan tanulni,</b> mindig mellé kell ülni.</p>
+<p class="buborek" style="margin:0"><b>Nem szeret olvasni</b> – nem is nagyon tud, és nem is akar.</p>
+<p class="buborek" style="margin:0"><b>Nem érti, amit olvas</b> – a szöveg lényege elveszik számára.</p>
+<p class="buborek" style="margin:0"><b>Olvasása darabolt,</b> akadozó, nem összefüggő.</p>
+<p class="buborek" style="margin:0"><b>Nem emlékszik</b> a korábban tanultakra.</p>
+<p class="buborek" style="margin:0"><b>A jegyei rosszabbak, mint amit a képességei alapján elvárnánk</b> – pedig okos, ügyes gyerek.</p>
+<p class="buborek" style="margin:0"><b>Órákig ül a könyv felett,</b> mégsem lesz eredménye.</p>
+</div>
+<div style="margin:64px auto 0;max-width:640px;background:var(--kek);color:#fff;border-radius:32px;padding:32px 36px;text-align:center;box-shadow:0 8px 0 var(--mkek)">
+<p style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:32px;line-height:1.1">„Hogyan tudnék segíteni a gyermekemnek?”</p>
+<p style="margin:12px 0 0;font-size:18px;line-height:1.55;color:#DCE8FB">Megannyi kérdés, ami sokszor megválaszolatlanul marad. Ne törődjön bele – van megoldás!</p>
+</div>
+<p style="margin:28px auto 0;max-width:640px;text-align:center;font-size:19px;line-height:1.55">Az <strong style="font-weight:600">értelmezőtanulás</strong> egyéni megoldásokat nyújt a tanulási nehézségekben.<br>Írjon vagy hívjon, gyorsan válaszolunk! Feltárjuk az elakadásokat.</p>
+<p style="text-align:center;margin:20px 0 0"><a class="gomb-hiv" href="tel:+36302030709">Vegye fel velünk a kapcsolatot!</a></p>
+</section>
+
+<!-- PRÓBÁLJA KI -->
+<section id="probalja" style="background:#fff;padding:72px 0">
+<div class="wrap" id="demo" data-jo="0" data-pelda="matek" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 340px">
+<h2 style="font-size:clamp(30px,3.6vw,46px)"><span style="display:block;white-space:nowrap">Számolni tud.</span><span style="display:block;white-space:nowrap">Csak rosszul olvasta el.</span></h2>
+<p style="margin:14px 0 0;font-size:18px;line-height:1.6">Sokszor nem a tudás hiányzik, hanem egy átugrott szó. Nézze meg, mi történik, ha a gyerek tudja, mire figyeljen.</p>
+<p style="margin:14px 0 0;font-size:15px">Ebben segít: <a class="chip kis" href="#szolgaltatasok" data-lap="2" style="background:#5DBB4C;color:#10331A">Olvasás-értelmezés</a></p>
+<div role="group" aria-label="Példafeladat választása" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" class="gomb b-matek" data-set-pelda="matek" style="border-radius:999px">Szöveges matek</button>
+<button type="button" class="gomb b-nem" data-set-pelda="nem" style="border-radius:999px">A kis „NEM” szó</button>
+</div>
+</div>
+<div style="flex:1.3 1 460px;min-width:0">
+<div aria-live="polite" style="background:#FFFDF5;border-radius:6px;padding:30px 30px 26px;box-shadow:0 10px 0 #D3E3F3;transform:rotate(.8deg);position:relative;border:1px solid #EEE6C8">
+<div style="position:absolute;top:-14px;left:42%;width:110px;height:28px;background:#5DBB4C;opacity:.85;transform:rotate(-3deg)"></div>
+<div class="p-matek">
+<p class="v-jo" style="margin:0;font-size:22px;line-height:1.75">Kati <mark style="background:#FFE45C">3-mal több</mark> matricát kapott, mint Peti. <mark style="background:#9BE37A">Peti 12</mark> matricát kapott. Hány matricát kaptak <mark style="background:#FFB3A8">összesen</mark>?</p>
+<p class="v-rossz" style="margin:0;font-size:22px;line-height:1.75">Kati 3-mal több matricát kapott, mint Peti. Peti 12 matricát kapott. Hány matricát kaptak összesen?</p>
+<div class="kez" style="margin-top:14px;min-height:70px;font-size:28px;line-height:1.2">
+<div class="v-rossz"><span style="color:#C2392B">12 + 3 = 15</span><br><span style="font-size:23px;color:#56627A">A végét, az „összesen” szót már nem olvasta el.</span></div>
+<div class="v-jo"><span style="color:#1F7A3C">Kati 15, összesen 12 + 15 = 27</span><br><span style="font-size:23px;color:#56627A">Ugyanaz a gyerek, ha tudja, mire figyeljen.</span></div>
+</div>
+</div>
+<div class="p-nem">
+<p style="margin:0;font-size:22px;line-height:1.6">Karikázd be azokat az állatokat, amelyek <mark class="v-jo" style="background:#FFB3A8;font-weight:600">NEM</mark><span class="v-rossz">NEM</span> emlősök!</p>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;font-size:20px"><span class="kor k-emlos">kutya</span><span class="kor k-emlos">bálna</span><span class="kor k-pingvin">pingvin</span><span class="kor k-emlos">denevér</span></div>
+<div class="kez" style="margin-top:14px;min-height:70px;font-size:28px;line-height:1.2">
+<div class="v-rossz"><span style="color:#C2392B">Az emlősöket karikázta be.</span><br><span style="font-size:23px;color:#56627A">Tudja az anyagot, csak a kis „NEM” szót átugrotta.</span></div>
+<div class="v-jo"><span style="color:#1F7A3C">Pingvin, mert madár.</span><br><span style="font-size:23px;color:#56627A">Ha a fontos szó megvan, a tudás is látszik.</span></div>
+</div>
+</div>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" class="gomb b-rossz" data-set-jo="0">Így olvassa sok gyerek</button>
+<button type="button" class="gomb b-jo" data-set-jo="1">Így tanítjuk olvasni</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- A SZÜLŐNEK (új rész, Márta jóváhagyására vár) -->
+<section style="padding:72px 0">
+<div class="wrap" style="max-width:1100px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div style="flex:1 1 380px">
+<h2>Önnek is jár egy nyugodt délután.</h2>
+<p style="margin:14px 0 0;font-size:18px;line-height:1.65">Tudjuk, milyen munka után még kikérdezni, kijegyzetelni, és közben látni, hogy a sok tanulás mégsem hoz eredményt. Nem az Ön hibája, és nem a gyereké.</p>
+<p style="margin:14px 0 0;font-size:15px">Ebben segít: <a class="chip kis" href="#szolgaltatasok" data-lap="4" style="background:#2DB3A6;color:#06302C">Szülői támogatás</a></p>
+</div>
+<ul style="flex:1 1 420px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+<li style="background:#fff;border-radius:20px;padding:18px 22px;font-size:17px;line-height:1.55;border-left:8px solid #2DB3A6"><strong style="font-weight:600">Egy idő után már nem Önnek kell mellette ülnie.</strong> A gyerekek jellemzően maguktól vonulnak félre, és egyedül próbálkoznak.</li>
+<li style="background:#fff;border-radius:20px;padding:18px 22px;font-size:17px;line-height:1.55;border-left:8px solid #2DB3A6"><strong style="font-weight:600">Mindig tudja, hol tart.</strong> Rendszeresen írásos összefoglalót kap, és ha gond van, azonnal szólunk.</li>
+<li style="background:#fff;border-radius:20px;padding:18px 22px;font-size:17px;line-height:1.55;border-left:8px solid #2DB3A6"><strong style="font-weight:600">Gyermeke biztonságban van.</strong> Mindig egy gyerekkel foglalkozunk, nyugodt tempóban, ahol szabad kérdezni és hibázni.</li>
+</ul>
+</div>
+</section>
+
+<!-- SZOLGÁLTATÁSOK (eredeti szöveg) -->
+<section id="szolgaltatasok" class="wrap" style="padding-top:80px;padding-bottom:80px">
+<h2>Szolgáltatások</h2>
+<p class="kez" style="margin:6px 0 30px;font-size:26px;color:var(--piros)">Lapozzon a színes fülekkel!</p>
+<div id="regiszter" style="display:flex;flex-wrap:wrap;align-items:stretch">
+<div id="lap" role="tabpanel" aria-live="polite" style="flex:1 1 560px;min-width:0;background:#fff;border-radius:10px 0 0 10px;box-shadow:0 10px 0 #D3E3F3;padding:40px;border-left:14px solid #4D8BF0;min-height:320px">
+<h3 id="l-cim" style="font-size:38px;line-height:1.05"></h3>
+<p id="l-kerdes" style="margin:14px 0 0;font-size:19px;line-height:1.6;font-style:italic;color:#3B4A63;max-width:34em"></p>
+<p id="l-szoveg" style="margin:14px 0 0;font-size:19px;line-height:1.6;font-weight:500;max-width:34em"></p>
+<p id="l-cetli" class="kez" style="margin:18px 0 0;font-size:26px;color:#56627A"></p>
+</div>
+<div id="fulek" role="tablist" aria-label="Szolgáltatások" style="flex:0 0 240px;display:flex;flex-direction:column;gap:6px;padding:14px 0"></div>
+</div>
+</section>
+
+<!-- KIKNEK SZÓL (eredeti szöveg) -->
+<section id="kiknek" style="background:#fff;padding:80px 0">
+<div class="wrap">
+<h2>Kiknek szól a tanulásfejlesztés?</h2>
+<p style="margin:12px 0 0;font-size:18px">Kattintson arra, ami a gyermekére illik. A fül színe megmutatja, melyik szolgáltatásunk segít.</p>
+<div class="fulsor" role="tablist" aria-label="Kinek szól">
+<button type="button" role="tab" data-k="0" style="--c:#4D8BF0;--t:#fff">Nehezen tanul</button>
+<button type="button" role="tab" data-k="1" style="--c:#5DBB4C;--t:#10331A">Nem érti, amit olvas</button>
+<button type="button" role="tab" data-k="2" style="--c:#FFD43B;--t:#3A2E00">Felvételizik</button>
+<button type="button" role="tab" data-k="3" style="--c:#9B87E8;--t:#fff">Érettségizik</button>
+<button type="button" role="tab" data-k="4" style="--c:#4D8BF0;--t:#fff">Magántanuló</button>
+<button type="button" role="tab" data-k="5" style="--c:#2DB3A6;--t:#06302C">Szülőként segítene</button>
+</div>
+<div class="vonalas" id="lapK" role="tabpanel" aria-live="polite"><ul id="listaK"></ul><p style="margin:18px 0 0;font-size:15px">Ebben segít: <a class="chip kis" id="kSzolg" href="#szolgaltatasok"></a></p></div>
+<div style="margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:#fff;border-radius:24px;padding:26px 30px;border:3px dashed #9DBCE0">
+<p style="margin:0;font-size:20px;line-height:1.5;flex:1 1 420px">Az <strong style="font-weight:600">értelmezőtanulás</strong> megoldás lehet a problémákra.<br>Egyéni fejlesztéssel sokat tehet gyermeke jövőjéért!</p>
+<a class="gomb-hiv" href="tel:+36302030709">Kapcsolatfelvétel</a>
+</div>
+</div>
+</section>
+
+<!-- FŐBB JELLEMZŐINK (eredeti szöveg) -->
+<section style="background:var(--kek);color:#fff;padding:80px 0">
+<div class="wrap">
+<h2 style="color:#fff">Főbb jellemzőink</h2>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:24px">
+<article style="background:#fff;color:var(--ink);border-radius:24px;padding:28px;border-top:10px solid #4D8BF0">
+<h3 style="font-size:24px;line-height:1.15">A tanulási képesség egyéni fejlesztése, az erősségekre alapozottan</h3>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.65">A tanulási képességek egyéni fejlesztése az aktuális tananyagon keresztül. A tanulók egyéni foglalkozások keretében – heti rendszerességgel, irányítottan – dolgozzák fel a tananyagot, amely alkalmat ad nekik az önálló tanulás elsajátítására. Cél, hogy képesek legyenek egyedül feldolgozni a tananyagokat, ne az órai vázlatpontokat tanulják értelmetlenül.</p>
+<p style="margin:14px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="0" style="background:#4D8BF0;color:#fff">Megtanítom tanulni</a></p>
+</article>
+<article style="background:#fff;color:var(--ink);border-radius:24px;padding:28px;border-top:10px solid #5DBB4C">
+<h3 style="font-size:24px;line-height:1.15">Az értelmező-olvasás begyakoroltatása</h3>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.65">Az értelmező-olvasás, mint a tanulás alapvető feltételének begyakoroltatása az egyéni foglalkozásokon. A szövegek értelmezése összetett agyi tevékenységet igényel. A mai gyerekek nem tudják, sokszor nem akarják a lényegkiemelést, a rejtett tartalom összefüggéseit elsajátítani. Sokszor türelmetlenek, ha nekik kell gondolkodni, megoldani feladatokat, hiszen a digitális, gyors akciókhoz szokott agyi tevékenység nehezen állítható át kreatív, értelmező gondolkodásra.</p>
+<p style="margin:14px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="2" style="background:#5DBB4C;color:#10331A">Olvasás-értelmezés</a></p>
+</article>
+<article style="background:#fff;color:var(--ink);border-radius:24px;padding:28px;border-top:10px solid #4D8BF0">
+<h3 style="font-size:24px;line-height:1.15">A sajátos nevelési igényű tanulók önálló és hatékony tanulásra szoktatása</h3>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.65">A nehezen tanuló vagy „egyéni nevelést” igénylő diákok önálló tanulásra szoktatása. Elakadások, tanulási zavarok kiküszöbölése, az egyéni sikerek előmozdítása, a hiányosságok korrigálása.</p>
+<p style="margin:14px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="0" style="background:#4D8BF0;color:#fff">Megtanítom tanulni</a></p>
+</article>
+<article style="background:#fff;color:var(--ink);border-radius:24px;padding:28px;border-top:10px solid #FFD43B">
+<h3 style="font-size:24px;line-height:1.15">A magyar nyelvvel történő mélyebb foglalkozás a tanulás megalapozása érdekében</h3>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.65">A magyar nyelvvel (mint anyanyelvvel) történő mélyebb foglalkozás, az aktuális tananyagon keresztül. Az anyanyelv tanulása, vagy nem tanulása tükrözheti az érdemjegyek romlását, először matematikából, majd azokból a tantárgyakból, ahol az összefüggéseket, a rejtett tartalmakat meg kellene érteni. Aki az anyanyelvében nem műveli magát, az előbb-utóbb lemarad a tanulásban.</p>
+<p style="margin:14px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="1" style="background:#FFD43B;color:#3A2E00">Felkészítés felvételire</a></p>
+</article>
+</div>
+<div style="margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<p style="margin:0;font-size:22px;line-height:1.4;font-family:'Baloo 2',sans-serif;font-weight:700">Az értelmezőtanulással eredményes, és sikeres lehet gyermeke!</p>
+<a class="gomb-hiv gomb-sarga" href="tel:+36302030709">Kapcsolatfelvétel</a>
+</div>
+</div>
+</section>
+
+<!-- MIT VESZ ÉSZRE OTTHON (Márta válaszaiból) -->
+<section class="wrap" style="max-width:1100px;padding-top:80px;padding-bottom:80px;display:flex;flex-wrap:wrap;gap:44px;align-items:flex-start">
+<div style="flex:1 1 320px">
+<h2>Mit vesz észre otthon?</h2>
+<p style="margin:14px 0 0;font-size:18px;line-height:1.6">Az első jelek 2–3 hét után jönnek. A tartós változáshoz fél év, egy év kell.</p>
+<div aria-hidden="true" class="kez" style="margin-top:28px;width:150px;height:150px;border-radius:50%;border:5px solid var(--piros);color:var(--piros);display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;line-height:.95;transform:rotate(-12deg)">Ügyes<br>vagy!</div>
+</div>
+<ul style="flex:1.4 1 420px;margin:0;padding:0;list-style:none;font-size:18px;line-height:1.5;display:flex;flex-direction:column;gap:12px">
+<li style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;gap:14px"><span class="kez" style="color:#1F7A3C;font-size:30px;line-height:1">✓</span>Félrevonul, és maga próbálkozik a leckével.</li>
+<li style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;gap:14px"><span class="kez" style="color:#1F7A3C;font-size:30px;line-height:1">✓</span>Kevesebbet kérdez, mert maga keresi meg a választ a könyvben.</li>
+<li style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;gap:14px"><span class="kez" style="color:#1F7A3C;font-size:30px;line-height:1">✓</span>Felírja, amit a tanár mond, és leírja a házit.</li>
+<li style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;gap:14px"><span class="kez" style="color:#1F7A3C;font-size:30px;line-height:1">✓</span>Hangosan olvas, és elmondja magának, amit megtanult.</li>
+<li style="background:#fff;border-radius:16px;padding:16px 20px;display:flex;gap:14px"><span class="kez" style="color:#1F7A3C;font-size:30px;line-height:1">✓</span>Szeretné, ha meghallgatná, amikor felmondja a leckét.</li>
+</ul>
+</section>
+
+<!-- VISSZAJELZÉSEK (eredeti szöveg) -->
+<section id="velemenyek" style="padding:80px 0">
+<div class="wrap">
+<h2>Visszajelzések az elmúlt időből</h2>
+<div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<figure style="flex:1 1 300px;margin:0;background:#fff;padding:28px;border-radius:4px;transform:rotate(-1deg);box-shadow:0 8px 0 #D3E3F3;position:relative"><div style="position:absolute;top:-12px;left:38%;width:90px;height:24px;background:#5DBB4C;opacity:.85;transform:rotate(4deg)"></div><blockquote style="margin:0;font-size:17px;line-height:1.65">„Már négy éve, hogy a tanárnőhöz járok, és amióta vele tanulok, minden megváltozott. Már tudok értelmezően olvasni, megértem az összefüggéseket. A tanulmányi eredményeim pedig a legjobbak.”</blockquote><figcaption class="kez" style="margin-top:14px;font-size:25px;color:var(--kek)">Dorn Veronika, 9.-es tanuló</figcaption><p style="margin:10px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="2" style="background:#5DBB4C;color:#10331A">Olvasás-értelmezés</a></p></figure>
+<figure style="flex:1 1 300px;margin:18px 0 0;background:#fff;padding:28px;border-radius:4px;transform:rotate(1deg);box-shadow:0 8px 0 #D3E3F3;position:relative"><div style="position:absolute;top:-12px;left:38%;width:90px;height:24px;background:#FFD43B;opacity:.85;transform:rotate(-4deg)"></div><blockquote style="margin:0;font-size:17px;line-height:1.65">„Hálás köszönettel tartozunk Márta néninek, hogy mindkét gyermekünket sikeresen felkészítette a középiskolai felvételire! Azóta olvasnak, értelmezve tanulnak, és nem az órán írt vázlatpontokat magolják értelmetlenül.”</blockquote><figcaption class="kez" style="margin-top:14px;font-size:25px;color:var(--kek)">Budaörsi két gyerekes anyuka</figcaption><p style="margin:10px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="1" style="background:#FFD43B;color:#3A2E00">Felkészítés felvételire</a></p></figure>
+<figure style="flex:1 1 300px;margin:0;background:#fff;padding:28px;border-radius:4px;transform:rotate(-.6deg);box-shadow:0 8px 0 #D3E3F3;position:relative"><div style="position:absolute;top:-12px;left:38%;width:90px;height:24px;background:#4D8BF0;opacity:.85;transform:rotate(2deg)"></div><blockquote style="margin:0;font-size:17px;line-height:1.65">„A végtelen türelem és a lélekgondozó szeretet lassan-lassan átfordította gyermekem tanulási kedvét pozitív irányba. Gyermekem ma már élvezi a könyvek olvasását, örömmel készül minden órára.”</blockquote><figcaption class="kez" style="margin-top:14px;font-size:25px;color:var(--kek)">Margita L., édesanya</figcaption><p style="margin:10px 0 0"><a class="chip kis" href="#szolgaltatasok" data-lap="0" style="background:#4D8BF0;color:#fff">Megtanítom tanulni</a></p></figure>
+</div>
+<p style="margin:30px 0 0"><a href="https://ertelmezotanulas.hu/velemenyek/" style="font-weight:500;font-size:17px">Olvassa el a teljes véleményeket</a></p>
+</div>
+</section>
+
+<!-- AZ EGYÜTTMŰKÖDÉS FOLYAMATA (eredeti szöveg) – a teknős útja -->
+<section class="wrap" style="max-width:1100px;padding-top:80px;padding-bottom:64px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 300px">
+<h2>Adjon egy esélyt gyermekének!</h2>
+<p style="margin:14px 0 22px;font-size:19px">Vegye fel velünk a kapcsolatot!</p>
+<a class="gomb-hiv" href="tel:+36302030709">+36 30 203 0709</a>
+<div style="margin-top:34px;display:flex;align-items:flex-end;gap:8px" aria-hidden="true">
+<svg width="96" height="72"><use href="#teknos"/></svg>
+<p class="kez" style="margin:0 0 46px;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:6px 14px;font-size:24px">Együtt végigmegyünk rajta.</p>
+</div>
+</div>
+<div style="flex:1.4 1 460px">
+<h3 style="font-size:30px;color:var(--kek);margin-bottom:24px">Az együttműködés folyamata</h3>
+<ol class="ut">
+<li><span class="szam" style="background:var(--kek);color:#fff">1</span><p style="margin:12px 0 0;font-size:17px;line-height:1.6">A szülő felvázolja, mit észlel a gyermek tanulása során, leírja/elmondja a tanulási problémát, e-mailben vagy telefonon.</p></li>
+<li><span class="szam" style="background:var(--kek);color:#fff">2</span><p style="margin:12px 0 0;font-size:17px;line-height:1.6">Személyes találkozás során szülővel és gyermekkel, megbeszéljük a nehézségeket.</p></li>
+<li><span class="szam" style="background:var(--kek);color:#fff">3</span><p style="margin:12px 0 0;font-size:17px;line-height:1.6">Javaslatot teszünk a tanulási folyamat elindításának feltételeire. Ha elfogadják, akkor elkezdjük a fejlesztést, felkészítést. Kijelöljük a fejlesztendő területeket fontossági sorrendben.</p></li>
+<li><span class="szam" style="background:var(--kek);color:#fff">4</span><p style="margin:12px 0 0;font-size:17px;line-height:1.6">Meghatározzuk az időtartamot, amely egyéni elakadásoktól függően lehet fél év, egy év, de hosszabb időszak is.</p></li>
+<li><span class="szam" style="background:var(--kek);color:#fff">5</span><p style="margin:12px 0 0;font-size:17px;line-height:1.6">A fejlesztés tartalmáról, annak állapotáról a szülők folyamatos értesítést kapnak. A szülőkkel szoros együttműködésben történik a felkészítés.</p></li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ÍGY INDULUNK (eredeti szöveg) + TÖRTÉNET -->
+<section id="indulas" style="background:#fff;padding:72px 0">
+<div class="wrap" style="max-width:1100px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 340px">
+<h2>Egy mondattal kezdődött</h2>
+<p style="margin:14px 0 0;font-size:18px;line-height:1.65">2012-ben egy helyi újságban és néhány iskola környékén megjelent egyetlen mondat: „Megtanítom tanulni gyermekét”, és egy telefonszám. Egy hét alatt betelt a naptár. Azóta is többnyire ajánlásra érkeznek a családok.</p>
+</div>
+<div style="flex:1.3 1 420px">
+<h3 style="font-size:32px;margin-bottom:16px">Így indulunk</h3>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+<li style="background:#F3F8FD;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center"><span style="flex:0 0 44px;height:44px;border-radius:50%;background:var(--kek);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">1</span><span style="font-size:17px;line-height:1.55">Írjon vagy hívjon, mesélje el, mit tapasztal gyermeke tanulásánál.</span></li>
+<li style="background:#F3F8FD;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center"><span style="flex:0 0 44px;height:44px;border-radius:50%;background:var(--kek);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">2</span><span style="font-size:17px;line-height:1.55">Személyesen találkozunk, és megbeszéljük a nehézségeket.</span></li>
+<li style="background:#F3F8FD;border-radius:18px;padding:20px 22px;display:flex;gap:16px;align-items:center"><span style="flex:0 0 44px;height:44px;border-radius:50%;background:var(--kek);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">3</span><span style="font-size:17px;line-height:1.55">Egyéni fejlesztési tervvel elkezdjük a közös munkát.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- KAPCSOLAT -->
+<section id="kapcsolat" style="background:var(--zold);color:#fff;padding:64px 0">
+<div class="wrap" style="max-width:1100px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
+<div style="flex:1 1 420px;display:flex;align-items:center;gap:20px">
+<svg width="110" height="82" aria-hidden="true" style="flex:0 0 auto;--pancel:#FFFFFF;--csik:#1F6B45"><use href="#teknos"/></svg>
+<div>
+<h2 style="color:#fff">Kapcsolat</h2>
+<p style="margin:10px 0 0;font-size:18px;line-height:1.6;color:#D9F2DF"><a href="mailto:hello@ertelmezotanulas.hu" style="color:#fff">hello@ertelmezotanulas.hu</a><br>Budaörs<br><a href="tel:+36302030709" style="color:#fff">Hívjon, vagy küldjön SMS-t!</a></p>
+</div>
+</div>
+<a class="gomb-hiv gomb-sarga" href="tel:+36302030709" style="font-size:28px;padding:16px 32px">+36 30 203 0709</a>
+</div>
+</section>
+
+<footer style="background:#154A30;color:#D9F2DF">
+<div class="wrap" style="max-width:1100px;padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px">
+<span>Egyéni tanulásfejlesztés, értelmező olvasás és felvételi felkészítés Budaörsön.<br>© 2026 Értelmezőtanulás – Minden jog fenntartva.</span>
+<span style="display:flex;gap:18px;align-items:center"><a href="https://ertelmezotanulas.hu/adatkezelesi-tajekoztato/" style="color:#fff">Adatkezelési tájékoztató</a><a href="https://ertelmezotanulas.hu/impresszum/" style="color:#fff">Impresszum</a><a href="#top" style="color:#fff">↑ Az oldal tetejére</a></span>
+</div>
+</footer>
+
+<a class="mobilhivas" href="tel:+36302030709">Hívjon most: +36 30 203 0709</a>
+
+<script>
+(function(){
+var demo=document.getElementById('demo');
+document.querySelectorAll('[data-set-jo]').forEach(function(b){b.addEventListener('click',function(){demo.dataset.jo=b.dataset.setJo;});});
+document.querySelectorAll('[data-set-pelda]').forEach(function(b){b.addEventListener('click',function(){demo.dataset.pelda=b.dataset.setPelda;demo.dataset.jo='0';});});
+var lapok=[
+{nev:'Megtanítom tanulni',szin:'#4D8BF0',betu:'#FFFFFF',cim:'Megtanítom tanulni',kerdes:'Lehet, hogy sok időt tölt tanulással, mégsem tudja, rosszabb eredmények születnek…',szoveg:'Heti rendszerességű, egyéni tanulásfejlesztés – a gyermek saját tananyagán keresztül, a saját fejlődéséhez igazítva.',cetli:'nem korrepetálás, hanem önálló megértés'},
+{nev:'Felkészítés felvételire',szin:'#FFD43B',betu:'#3A2E00',cim:'Felkészítés felvételire',kerdes:'Ha továbbtanulás előtt áll, a sikerhez nem csak a tesztek kitöltése, hanem a tudatos és folyamatos felkészülés is szükséges…',szoveg:'Személyre szabott felkészítés magyar nyelvből, a biztosabb tudásért és a magabiztosabb teljesítményért.',cetli:'4., 6. és 8. osztályosoknak'},
+{nev:'Olvasás-értelmezés',szin:'#5DBB4C',betu:'#10331A',cim:'Olvasás-értelmezés',kerdes:'Nem mindig az a baj, hogy nem olvas a gyermek…',szoveg:'Aki érti, amit olvas, könnyebben tanul, és sikeresebbé válik.',cetli:'kb. egy félév, heti 45 perc'},
+{nev:'Felkészülés érettségire',szin:'#9B87E8',betu:'#FFFFFF',cim:'Felkészülés érettségire',kerdes:'Az érettségihez már önálló, rendszerezett és célirányos tanulásra van szükség, a 9. évfolyamtól kezdve…',szoveg:'A cél nem csupán a jó érettségi eredmény, hanem egyben felkészülés a felsőbb tanulmányokra is.',cetli:'9. évfolyamtól'},
+{nev:'Szülői támogatás',szin:'#2DB3A6',betu:'#06302C',cim:'Szülői támogatás',kerdes:'Szülőként nehéz eldönteni, mikor és hogyan segítsünk, mikor magyarázzuk el újra a tananyagot, vagy engedjük önállóan dolgozni…',szoveg:'Személyre szabott támogatás szülőknek, akik úgy szeretnék segíteni gyermekük tanulását, hogy közben az önállósága is fejlődjön.',cetli:'a kapcsolattartás nem kerül pénzbe'}
+];
+var fulek=document.getElementById('fulek'),lap=document.getElementById('lap');
+function mutat(i){var l=lapok[i];lap.style.borderLeftColor=l.szin;
+['cim','kerdes','szoveg','cetli'].forEach(function(k){document.getElementById('l-'+k).textContent=l[k];});
+fulek.querySelectorAll('.ful').forEach(function(f,j){f.setAttribute('aria-selected',j===i?'true':'false');});}
+lapok.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.className='ful';b.setAttribute('role','tab');b.textContent=l.nev;b.style.background=l.szin;b.style.color=l.betu;b.addEventListener('click',function(){mutat(i);});fulek.appendChild(b);});
+document.querySelectorAll('[data-lap]').forEach(function(a){a.addEventListener('click',function(){mutat(+a.dataset.lap);});});
+mutat(0);
+var KT=[
+'Azoknak a tanulóknak ajánlott, akiknek az érdemjegyei rosszabbak, mint az a képességeik szerint elvárható lenne.',
+'A nehezen és rosszul olvasó diákoknak, akik nem értik meg az elolvasott szöveg tartalmát, lényegét és az összefüggéseket.',
+'Akik valamikor elakadtak a tanulásban, és a felhalmozódott tananyagot, a lemaradásokat már nem képesek egyedül pótolni.',
+'Azon diákoknak, akik nehezen tudnak jó eredményeket elérni, hiába ülnek órákig a könyv mellett, és nem értik, miért nem tudnak jól teljesíteni?',
+'Olyan tanulóknak, akik nehezen, vagy egyáltalán nem tudnak önállóan tanulni.',
+'Nem olvassák el a tananyagot, csupán a füzet vázlatpontjait magolják (értelmetlenül).',
+'Akik gimnáziumi felvételi előtt állnak, és biztos tudással szeretnék a felvételi tesztet megírni, majd elkezdeni a középiskolát.',
+'Magántanulóknak ajánlott, akiknek rugalmas időbeosztásra van szükségük, és még nehezen megy az önálló tanulás.',
+'Érettségizőknek, akiknek – a tanulást segítő – szellemi edzőre van szükségük, hogy ne vesszenek el a négyéves tananyagban.',
+'Olyan szülőknek, akik szeretnék a gyermeküket – a tanulási folyamatban – segíteni, de nem tudják, hogyan tegyék.'];
+var KC=[[0,2,3,4],[1,5],[6],[8],[7],[9]],KS=['#4D8BF0','#5DBB4C','#FFD43B','#9B87E8','#4D8BF0','#2DB3A6'],KN=[0,2,1,3,0,4];
+var kg=document.querySelectorAll('[data-k]'),kl=document.getElementById('listaK'),klap=document.getElementById('lapK');
+function kmutat(i){kl.innerHTML='';KC[i].forEach(function(k){var li=document.createElement('li');li.textContent=KT[k];kl.appendChild(li);});klap.style.setProperty('--aktiv',KS[i]);var sz=lapok[KN[i]],ka=document.getElementById('kSzolg');ka.textContent=sz.nev;ka.style.background=sz.szin;ka.style.color=sz.betu;ka.dataset.n=KN[i];kg.forEach(function(g,j){g.setAttribute('aria-selected',j===i?'true':'false');});}
+kg.forEach(function(g){g.addEventListener('click',function(){kmutat(+g.dataset.k);});});
+document.getElementById('kSzolg').addEventListener('click',function(){mutat(+this.dataset.n);});
+kmutat(0);
+})();
+</script>
+</body>
+</html>
